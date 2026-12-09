@@ -1,0 +1,42 @@
+name: Pipeline CI-CD Streamlit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer les dependances
+        run: pip install -r requirements.txt
+      - name: Verifier le code
+        run: flake8 . --select=E9,F63,F7,F82
+      - name: Executer les tests
+        run: python -m pytest -q
+
+  deploy:
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Recuperer le depot et son historique
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publier la version validee dans prod
+        run: |
+          git fetch origin main prod
+          git checkout -B prod origin/prod
+          git merge --ff-only "$GITHUB_SHA"
+          git push origin HEAD:prod
