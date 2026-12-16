@@ -4,7 +4,7 @@ import pandas as pd
 def charger_donnees():
     data = {
         "Mois": ["Janvier", "Février", "Mars", "Avril"],
-        "Ventes": [150, 200, 180, 250],
+        "Ventes": [150, 200, 180, 200],
         "Objectif": [160, 180, 200, 220],
     }
     return pd.DataFrame(data)
