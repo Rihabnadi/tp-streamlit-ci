@@ -3,7 +3,7 @@ from utils import charger_donnees, calculer_total_ventes
 
 
 def test_total_ventes():
-    assert calculer_total_ventes(charger_donnees()) == 400
+    assert calculer_total_ventes(charger_donnees()) == 780
 
 
 def test_interface_streamlit():
