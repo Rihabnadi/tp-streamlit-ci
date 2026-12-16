@@ -3,7 +3,7 @@ from utils import charger_donnees, calculer_total_ventes
 
 st.set_page_config(page_title="Tableau de bord des ventes", page_icon="📊", layout="wide")
 st.title("Tableau de bord des ventes")
-st.write("Visualisation des ventes mensuelles et comparaison avec les objectifs.")
+st.write("Visualisation des ventes mensuelles")
 
 df = charger_donnees()
 total = calculer_total_ventes(df)
